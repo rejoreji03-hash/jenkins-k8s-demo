@@ -45,7 +45,7 @@ pipeline {
 
     post {
         always {
-            bat 'docker logout'
+            bat 'docker logout || exit /b 0'
         }
     }
 }

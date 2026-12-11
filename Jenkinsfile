@@ -5,7 +5,7 @@ pipeline {
         DOCKER_USER = 'rejoreji'
         IMAGE_NAME = 'jenkins-k8s-demo'
         PATH = "C:\\Users\\theed\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
-        KUBECONFIG = 'C:\\Users\\theed\\.kube\\minikube-jenkins.yaml'
+        KUBECONFIG = 'C:\\Users\\rejor\\.kube\\minikube-jenkins.yaml'
     }
 
     stages {

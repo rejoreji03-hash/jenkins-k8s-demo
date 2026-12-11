@@ -9,9 +9,22 @@ pipeline {
 
     stages {
 
+        stage('Check Docker') {
+            steps {
+                bat '''
+                    echo Checking Docker installation...
+                    where docker
+                    docker --version
+                    docker info
+                '''
+            }
+        }
+
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t %DOCKER_USER%/%IMAGE_NAME%:%BUILD_NUMBER% .'
+                bat '''
+                    docker build -t %DOCKER_USER%/%IMAGE_NAME%:%BUILD_NUMBER% .
+                '''
             }
         }
 
@@ -25,7 +38,8 @@ pipeline {
                     )
                 ]) {
                     bat '''
-                        docker login -u %DOCKER_USERNAME% --password-stdin < nul
+                        echo %DOCKER_TOKEN%| docker login -u %DOCKER_USERNAME% --password-stdin
+
                         docker push %DOCKER_USER%/%IMAGE_NAME%:%BUILD_NUMBER%
                     '''
                 }
@@ -35,6 +49,10 @@ pipeline {
         stage('Deploy to Kubernetes') {
             steps {
                 bat '''
+                    kubectl version --client
+
+                    kubectl get nodes
+
                     kubectl set image deployment/jenkins-demo nginx=%DOCKER_USER%/%IMAGE_NAME%:%BUILD_NUMBER%
 
                     kubectl rollout status deployment/jenkins-demo --timeout=180s
